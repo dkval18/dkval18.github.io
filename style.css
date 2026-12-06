@@ -89,1180 +89,1412 @@ html {
 
 body {
     margin: 0;
+    background: var(--paper);
+    overflow-x: hidden;
+}
 
-    .site-footer a:hover {
-        color: var(--accent)
-    }
+.site-footer a:hover {
+    color: var(--accent)
+}
 
-    .site-nav span {
-        font: .62rem var(--mono);
-        color: var(--accent);
-        margin-left: .3rem
-    }
+.site-nav span {
+    font: .62rem var(--mono);
+    color: var(--accent);
+    margin-left: .3rem
+}
 
-    .eyebrow {
-        margin: 0;
-        color: #7a817a;
-        font: 500 .63rem var(--mono);
-        letter-spacing: .14em
-    }
+.eyebrow {
+    margin: 0;
+    color: #7a817a;
+    font: 500 .63rem var(--mono);
+    letter-spacing: .14em
+}
 
-    .eyebrow-line {
-        display: inline-block;
-        width: 25px;
-        height: 1px;
-        background: var(--accent);
-        vertical-align: middle;
-        margin-right: .55rem
-    }
+.eyebrow-line {
+    display: inline-block;
+    width: 25px;
+    height: 1px;
+    background: var(--accent);
+    vertical-align: middle;
+    margin-right: .55rem
+}
 
+.home-hero {
+    max-width: var(--content);
+    margin: auto;
+    min-height: 650px;
+    height: min(78vw, 760px);
+    max-height: 820px;
+    position: relative;
+    padding: 11.5vh 5vw 0;
+    display: grid;
+    grid-template-columns: 1fr .95fr;
+    align-items: center
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 3rem
+}
+
+.hero-copy h1 {
+    font: 500 clamp(4.2rem, 8vw, 7.7rem)/.99 var(--serif);
+    letter-spacing: -.065em;
+    margin: 2.1rem 0 1.7rem
+}
+
+.hero-copy h1 em {
+    font-weight: 500;
+    color: var(--accent)
+}
+
+.hero-deck {
+    max-width: 390px;
+    color: #626c65;
+    font-size: .99rem;
+    line-height: 1.75
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    text-decoration: none;
+    font: 500 .75rem var(--mono);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: .55rem
+}
+
+.text-link span {
+    font-size: 1rem;
+    color: var(--accent)
+}
+
+.hero-art {
+    height: min(38vw, 460px);
+    min-height: 330px;
+    max-width: 470px;
+    width: 100%;
+    justify-self: end;
+    position: relative;
+    overflow: hidden;
+    background: #e6e1d5
+}
+
+.hero-art::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(140deg, transparent 58%, #35473f26 58.2%, transparent 58.5%)
+}
+
+.hero-art-sun {
+    position: absolute;
+    width: 37%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #d58d68;
+    right: 24%;
+    top: 19%;
+    box-shadow: 0 0 70px #dca07c77
+}
+
+.hero-art-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 37%;
+    background: linear-gradient(160deg, #b6a894, #d3c7b0 60%, #9f9a83);
+    clip-path: polygon(0 55%, 22% 30%, 42% 52%, 65% 15%, 100% 40%, 100% 100%, 0 100%)
+}
+
+.hero-art-orbit {
+    position: absolute;
+    border: 1px solid #6f766b55;
+    border-radius: 50%;
+    width: 115%;
+    height: 90%;
+    left: -8%;
+    top: 9%;
+    transform: rotate(-30deg)
+}
+
+.orbit-two {
+    width: 85%;
+    height: 120%;
+    top: -10%;
+    left: 10%;
+    transform: rotate(25deg);
+    border-color: #fff8
+}
+
+.hero-art-note {
+    position: absolute;
+    z-index: 1;
+    font: italic .76rem var(--serif);
+    color: #45534b
+}
+
+.note-one {
+    top: 13%;
+    left: 10%
+}
+
+.note-two {
+    bottom: 19%;
+    right: 9%
+}
+
+.hero-art-index {
+    position: absolute;
+    bottom: 1.3rem;
+    left: 1.4rem;
+    z-index: 1;
+    font: .6rem var(--mono);
+    letter-spacing: .1em;
+    color: #f8f3e8
+}
+
+.hero-foot {
+    position: absolute;
+    left: 5vw;
+    right: 5vw;
+    bottom: 2.1rem;
+    display: flex;
+    justify-content: space-between;
+    color: #8a8e85;
+    font: .58rem var(--mono);
+    letter-spacing: .12em
+}
+
+.section-wrap {
+    max-width: var(--content);
+    margin: auto;
+    padding: 7rem 5vw 8rem
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 3.3rem
+}
+
+.section-heading h2 {
+    font: 500 clamp(2.4rem, 4vw, 3.8rem) var(--serif);
+    letter-spacing: -.045em;
+    margin: .9rem 0 0
+}
+
+.section-aside {
+    font-size: .77rem;
+    line-height: 1.7;
+    color: #788078;
+    margin: 0 2% .4rem 0
+}
+
+.poem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.45rem
+}
+
+.poem-card {
+    text-decoration: none;
+    min-width: 0
+}
+
+.card-art {
+    height: 265px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.3rem;
+    transition: transform .35s ease
+}
+
+.poem-card:hover .card-art {
+    transform: translateY(-5px)
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #828880;
+    font: .57rem var(--mono);
+    letter-spacing: .1em
+}
+
+.poem-card h3 {
+    font: 500 1.65rem var(--serif);
+    letter-spacing: -.03em;
+    margin: .75rem 0 .45rem
+}
+
+.poem-card p {
+    color: #70776f;
+    font-size: .83rem;
+    line-height: 1.6;
+    min-height: 2.8em;
+    max-width: 310px;
+    margin: 0
+}
+
+.card-cta {
+    display: inline-flex;
+    gap: 1rem;
+    margin-top: 1.2rem;
+    padding-top: .8rem;
+    border-top: 1px solid var(--line);
+    width: 100%;
+    font: .68rem var(--mono)
+}
+
+.card-cta span {
+    color: var(--accent)
+}
+
+.title-ellipsis {
+    color: var(--accent)
+}
+
+.card-choice .card-art {
+    background: radial-gradient(ellipse at 42% 110%, #465550, #252e2d 68%)
+}
+
+.card-art-label {
+    position: absolute;
+    top: 23%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    border: 1px solid #ffffff20;
+    background: #394441;
+    color: #dfe3dd;
+    padding: .7rem 1rem;
+    border-radius: 7px;
+    font: .58rem var(--mono);
+    box-shadow: 0 8px 26px #1117
+}
+
+.card-choice-phone {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: .35rem
+}
+
+.card-choice-phone i {
+    width: 3.2rem;
+    height: 3.2rem;
+    border: 1px solid #b2baa833;
+    border-radius: 50%;
+    display: block
+}
+
+.card-choice-phone i:nth-child(2) {
+    background: #bc694b;
+    border-color: #bc694b
+}
+
+.card-art-cursor {
+    position: absolute;
+    top: 52%;
+    left: 66%;
+    font-size: 1.8rem;
+    color: #e5e3d8;
+    transform: rotate(-20deg)
+}
+
+.card-malaga .card-art {
+    background: linear-gradient(180deg, #ead1b1, #e8b28d 56%, #af7865)
+}
+
+.malaga-window {
+    position: absolute;
+    width: 51%;
+    height: 76%;
+    left: 22%;
+    bottom: -2%;
+    border: 8px solid #f5e5d0;
+    border-bottom: 0;
+    border-radius: 90px 90px 0 0;
+    background: linear-gradient(#e9aa81 0 48%, #947f70 48%);
+    box-shadow: 14px 0 0 #f6e8d4
+}
+
+.malaga-window i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    left: 50%;
+    background: #f8e6d0
+}
+
+.malaga-window i+i {
+    top: 56%;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 2px;
+    bottom: auto
+}
+
+.malaga-sun {
+    position: absolute;
+    width: 20%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f8dfa7;
+    left: 38%;
+    top: 27%;
+    box-shadow: 0 0 42px #f8dfa766
+}
+
+.malaga-curtain {
+    position: absolute;
+    right: 12%;
+    height: 90%;
+    width: 18%;
+    top: 0;
+    background: #f3dfc5;
+    clip-path: polygon(0 0, 100% 0, 75% 100%, 0 93%);
+    opacity: .85
+}
+
+.card-shape .card-art {
+    background: #dfd3bf
+}
+
+.shape-sun {
+    position: absolute;
+    width: 23%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #c78960;
+    top: 15%;
+    right: 19%;
+    opacity: .85
+}
+
+.shape-arch {
+    position: absolute;
+    bottom: -4%;
+    width: 44%;
+    height: 80%;
+    border: 14px solid #a68b70;
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0
+}
+
+.arch-back {
+    left: 16%;
+    height: 63%;
+    border-color: #bba58c
+}
+
+.arch-front {
+    left: 34%;
+    border-color: #98785e;
+    background: #dfd3bf
+}
+
+.shape-stone {
+    position: absolute;
+    width: 25%;
+    height: 12%;
+    background: #c7b49b;
+    transform: rotate(-10deg);
+    bottom: 15%;
+    left: 5%
+}
+
+.stone-two {
+    bottom: 9%;
+    left: 17%;
+    width: 20%;
+    transform: rotate(8deg);
+    background: #b49d81
+}
+
+.about-band {
+    background: #e8e4da;
+    padding: 3.8rem max(5vw, calc((100vw - var(--content))/2));
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: center
+}
+
+.about-mark {
+    font: 500 3.2rem var(--serif);
+    color: var(--accent)
+}
+
+.about-band .eyebrow {
+    margin-bottom: .8rem
+}
+
+.about-copy {
+    font: 500 clamp(1.2rem, 2vw, 1.65rem)/1.45 var(--serif);
+    max-width: 610px;
+    margin: 0
+}
+
+.about-band .text-link {
+    white-space: nowrap;
+    margin-top: 0
+}
+
+.site-footer {
+    height: 100px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    font: .57rem var(--mono);
+    letter-spacing: .1em;
+    color: #858980
+}
+
+.site-footer a {
+    text-decoration: none
+}
+
+/* Shared poem-reading layout */
+.story-page {
+    --story-accent: #bc694b;
+    --story-paper: #f3f0e9;
+    background: var(--story-paper)
+}
+
+.story-progress {
+    height: 3px;
+    position: fixed;
+    z-index: 20;
+    left: 0;
+    right: 0;
+    top: 0
+}
+
+.story-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--story-accent);
+    transform: scaleX(0);
+    transform-origin: left
+}
+
+.story-header {
+    height: 70px
+}
+
+.story-header .back-link {
+    text-decoration: none;
+    font: .66rem var(--mono);
+    letter-spacing: .06em;
+    color: #657069
+}
+
+.story-header .back-link span {
+    color: var(--story-accent);
+    margin-right: .45rem
+}
+
+.story-header .wordmark {
+    margin-left: auto
+}
+
+.story-title-block {
+    max-width: var(--content);
+    margin: 0 auto;
+    padding: 5.7rem 5vw 3.2rem
+}
+
+.story-kicker {
+    font: .61rem var(--mono);
+    letter-spacing: .14em;
+    color: var(--story-accent)
+}
+
+.story-title-block h1 {
+    font: 500 clamp(3.2rem, 7vw, 6.6rem)/1.03 var(--serif);
+    letter-spacing: -.06em;
+    margin: 1.1rem 0 .9rem
+}
+
+.story-title-block h1 em {
+    color: var(--story-accent);
+    font-weight: 500
+}
+
+.story-subtitle {
+    color: #717970;
+    font-size: .95rem;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 480px
+}
+
+.story-content {
+    max-width: var(--content);
+    padding: 0 5vw 6rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(310px, .88fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: start
+}
+
+.poem-column {
+    padding-top: 2rem
+}
+
+.poem-chapter {
+    min-height: 68vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 0 6rem;
+    opacity: .38;
+    transition: opacity .7s ease
+}
+
+.poem-chapter.is-active {
+    opacity: 1
+}
+
+.chapter-label {
+    font: .6rem var(--mono);
+    letter-spacing: .14em;
+    color: var(--story-accent);
+    margin: 0 0 1.6rem
+}
+
+.poem-lines {
+    font: 500 clamp(1.35rem, 2.4vw, 2.05rem)/1.7 var(--serif);
+    letter-spacing: -.02em;
+    margin: 0
+}
+
+.poem-lines span {
+    display: block;
+    opacity: .25;
+    transform: translateY(12px);
+    transition: opacity .8s ease, transform .8s ease
+}
+
+.poem-chapter.is-active .poem-lines span {
+    opacity: 1;
+    transform: none
+}
+
+transition-delay: .09s
+}
+
+.poem-chapter.is-active .poem-lines span:nth-child(3) {
+    transition-delay: .17s
+}
+
+.poem-chapter.is-active .poem-lines span:nth-child(4) {
+    transition-delay: .25s
+}
+
+.poem-chapter.is-active .poem-lines span:nth-child(5) {
+    transition-delay: .33s
+}
+
+.poem-visual {
+    position: sticky;
+    top: 16vh;
+    height: min(62vh, 590px);
+    min-height: 390px;
+    margin-top: 4rem;
+    overflow: hidden;
+    isolation: isolate
+}
+
+.visual-caption {
+    position: absolute;
+    bottom: 1.2rem;
+    left: 1.4rem;
+    z-index: 4;
+    font: .58rem var(--mono);
+    letter-spacing: .1em;
+    opacity: .72
+}
+
+.story-end {
+    padding: 4rem 5vw 5rem;
+    text-align: center;
+    border-top: 1px solid var(--line)
+}
+
+.story-end p {
+    font: italic 1.5rem var(--serif);
+    margin: 0 0 1.4rem
+}
+
+.story-end a {
+    font: .68rem var(--mono);
+    text-decoration: none;
+    color: var(--story-accent)
+}
+
+.story-footer {
+    height: 78px;
+    border-top: 1px solid var(--line)
+}
+
+.story--choice {
+    --story-accent: #bc694b;
+    --story-paper: #ecebe4;
+    background: #ecebe4
+}
+
+.story--choice .story-visual {
+    background: #26312f;
+    color: #f1eee5
+}
+
+.phone-glow {
+    position: absolute;
+    width: 65%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #bc694b22;
+    filter: blur(20px);
+    top: 13%;
+    left: 16%;
+    transition: opacity .7s
+}
+
+.phone-frame {
+    position: absolute;
+    width: 53%;
+    height: 68%;
+    left: 24%;
+    top: 14%;
+    border: 1px solid #d5d9cf38;
+    border-radius: 30px;
+    background: linear-gradient(150deg, #333f3b, #212a28);
+    box-shadow: 0 20px 70px #080c0b70;
+    transition: transform .8s, opacity .8s
+}
+
+.phone-speaker {
+    position: absolute;
+    left: 42%;
+    right: 42%;
+    height: 4px;
+    top: 12px;
+    border-radius: 4px;
+    background: #aeb8ac55
+}
+
+.phone-screen {
+    position: absolute;
+    inset: 12% 9%;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    justify-content: center
+}
+
+.phone-notice {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    padding: 10px 8px;
+    background: #ffffff0b;
+    border-radius: 8px;
+    opacity: .22;
+    transform: translateX(10px);
+    transition: .65s
+}
+
+.phone-notice i {
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
+    background: #bc694b;
+    flex: none
+}
+
+.phone-notice:nth-child(2) i {
+    background: #93a6a0
+}
+
+.phone-notice:nth-child(3) i {
+    background: #d2a263
+}
+
+.phone-notice span {
+    font: .48rem var(--mono);
+    color: #d6d9d1
+}
+
+.story-visual[data-scene="1"] .phone-notice:nth-child(1),
+.story-visual[data-scene="2"] .phone-notice:nth-child(-n+2),
+.story-visual[data-scene="3"] .phone-notice,
+.story-visual[data-scene="4"] .phone-notice {
+    opacity: 1;
+    transform: none
+}
+
+.story-visual[data-scene="3"] .phone-frame,
+.story-visual[data-scene="4"] .phone-frame {
+    transform: rotate(-5deg) translateY(5%)
+}
+
+.story-visual[data-scene="4"] .phone-frame {
+    opacity: .35
+}
+
+.story-visual[data-scene="4"] .phone-glow {
+    opacity: .05
+}
+
+.phone-off {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: italic 3rem var(--serif);
+    color: #d7b8a5;
+    opacity: 0;
+    transition: opacity .8s
+}
+
+.story-visual[data-scene="4"] .phone-off {
+    opacity: 1
+}
+
+.story--malaga {
+    --story-accent: #a7664c;
+    --story-paper: #f5eee4;
+    background: #f5eee4
+}
+
+.story--malaga .story-visual {
+    background: linear-gradient(180deg, #edc9a7, #eab48d 48%, #c68b72);
+    color: #fff6e8
+}
+
+.morning-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 25%, #fff5cd38 55%, transparent 76%);
+    transform: translateX(-45%);
+    transition: transform 1.4s ease
+}
+
+.story--malaga .story-visual[data-scene="2"] .morning-glow,
+.story--malaga .story-visual[data-scene="3"] .morning-glow {
+    transform: translateX(25%)
+}
+
+.morning-window {
+    position: absolute;
+    left: 18%;
+    top: 12%;
+    width: 61%;
+    height: 81%;
+    border: 10px solid #f6e9d8;
+    border-bottom: 0;
+    border-radius: 48% 48% 0 0;
+    background: linear-gradient(#e7a783 0 48%, #a38c7a 48%);
+    box-shadow: 18px 0 #f6e9d8, 0 22px 65px #70534230
+}
+
+.morning-window::before,
+.morning-window::after {
+    content: '';
+    position: absolute;
+    background: #f6e9d8
+}
+
+.morning-window::before {
+    width: 5px;
+    left: 50%;
+    top: 0;
+    bottom: 0
+}
+
+.morning-window::after {
+    height: 5px;
+    left: 0;
+    right: 0;
+    top: 51%
+}
+
+.morning-sun {
+    position: absolute;
+    width: 22%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffe5a8;
+    top: 28%;
+    left: 39%;
+    box-shadow: 0 0 60px #fff0c966;
+    transition: transform 1s
+}
+
+.story-visual[data-scene="3"] .morning-sun {
+    transform: translateY(14px)
+}
+
+.morning-shadow {
+    position: absolute;
+    right: -5%;
+    bottom: -12%;
+    width: 72%;
+    height: 43%;
+    background: #85756655;
+    clip-path: polygon(30% 0, 100% 25%, 100% 100%, 0 100%)
+}
+
+.breath-mark {
+    position: absolute;
+    right: 11%;
+    top: 14%;
+    width: 52px;
+    height: 52px;
+    border: 1px solid #fff9;
+    border-radius: 50%;
+    transition: transform 1s, opacity 1s;
+    opacity: .3
+}
+
+.story-visual[data-scene="3"] .breath-mark {
+    transform: scale(1.6);
+    opacity: .8
+}
+
+.story--shape {
+    --story-accent: #876448;
+    --story-paper: #eee8dd;
+    background: #eee8dd
+}
+
+.story--shape .story-visual {
+    background: linear-gradient(180deg, #d9d0c0, #cbbba4 68%, #b5a28a)
+}
+
+.shape-light {
+    position: absolute;
+    width: 42%;
+    height: 80%;
+    top: 6%;
+    right: 9%;
+    background: linear-gradient(140deg, #fff1ce99, #fff1ce00);
+    clip-path: polygon(15% 0, 100% 0, 83% 100%, 0 100%);
+    opacity: 0;
+    transition: opacity 1s
+}
+
+.shape-arch-art {
+    position: absolute;
+    bottom: -1%;
+    left: 22%;
+    width: 58%;
+    height: 73%;
+    border: 21px solid #94775b;
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0;
+    box-shadow: inset 13px 10px #d9c6a755, 15px 0 #775e49;
+    transform: scaleY(.75);
+    transform-origin: bottom;
+    transition: transform 1s
+}
+
+.shape-arch-art::before {
+    content: '';
+    position: absolute;
+    inset: 12% 16% 0;
+    border: 12px solid #b59c7d;
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0;
+    background: #d6c6ae
+}
+
+.masonry {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 47%;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 4px;
+    opacity: .5;
+    transition: opacity .8s
+}
+
+.masonry i {
+    display: block;
+    width: 13%;
+    height: 25%;
+    background: #a68e72;
+    border: 1px solid #c2ad92;
+    transform: translateY(30px);
+    transition: transform .8s
+}
+
+.masonry i:nth-child(2) {
+    height: 43%
+}
+
+.masonry i:nth-child(3) {
+    height: 30%
+}
+
+.masonry i:nth-child(4) {
+    height: 53%
+}
+
+.masonry i:nth-child(5) {
+    height: 34%
+}
+
+.story-visual[data-scene="1"] .masonry,
+.story-visual[data-scene="2"] .masonry,
+.story-visual[data-scene="3"] .masonry {
+    opacity: 1
+}
+
+.story-visual[data-scene="1"] .masonry i,
+.story-visual[data-scene="2"] .masonry i,
+.story-visual[data-scene="3"] .masonry i {
+    transform: none
+}
+
+.story-visual[data-scene="2"] .shape-arch-art,
+.story-visual[data-scene="3"] .shape-arch-art {
+    transform: scaleY(1)
+}
+
+.story-visual[data-scene="3"] .shape-light {
+    opacity: 1;
+    background: linear-gradient(140deg, #fff9dfdd, #fff0c911)
+}
+
+@media(max-width:800px) {
     .home-hero {
-        max-width: var(--content);
-        margin: auto;
-        min-height: 650px;
-        height: min(78vw, 760px);
-        max-height: 820px;
-        position: relative;
-        padding: 11.5vh 5vw 0;
-        display: grid;
-        grid-template-columns: 1fr .95fr;
-        align-items: center
+        height: auto;
+        min-height: 0;
+        padding: 7rem 6vw 6rem;
+        grid-template-columns: 1fr;
+        gap: 2.4rem
     }
 
     .hero-copy {
-        position: relative;
-        z-index: 2;
-        padding-bottom: 3rem
+        padding: 0
     }
 
     .hero-copy h1 {
-        font: 500 clamp(4.2rem, 8vw, 7.7rem)/.99 var(--serif);
-        letter-spacing: -.065em;
-        margin: 2.1rem 0 1.7rem
-    }
-
-    .hero-copy h1 em {
-        font-weight: 500;
-        color: var(--accent)
-    }
-
-    .hero-deck {
-        max-width: 390px;
-        color: #626c65;
-        font-size: .99rem;
-        line-height: 1.75
-    }
-
-    .text-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 1rem;
-        margin-top: 1.5rem;
-        text-decoration: none;
-        font: 500 .75rem var(--mono);
-        border-bottom: 1px solid var(--accent);
-        padding-bottom: .55rem
-    }
-
-    .text-link span {
-        font-size: 1rem;
-        color: var(--accent)
+        font-size: clamp(4rem, 15vw, 6.6rem)
     }
 
     .hero-art {
-        height: min(38vw, 460px);
-        min-height: 330px;
-        max-width: 470px;
+        height: 55vw;
+        min-height: 260px;
         width: 100%;
-        justify-self: end;
-        position: relative;
-        overflow: hidden;
-        background: #e6e1d5
-    }
-
-    .hero-art::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(140deg, transparent 58%, #35473f26 58.2%, transparent 58.5%)
-    }
-
-    .hero-art-sun {
-        position: absolute;
-        width: 37%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: #d58d68;
-        right: 24%;
-        top: 19%;
-        box-shadow: 0 0 70px #dca07c77
-    }
-
-    .hero-art-horizon {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 37%;
-        background: linear-gradient(160deg, #b6a894, #d3c7b0 60%, #9f9a83);
-        clip-path: polygon(0 55%, 22% 30%, 42% 52%, 65% 15%, 100% 40%, 100% 100%, 0 100%)
-    }
-
-    .hero-art-orbit {
-        position: absolute;
-        border: 1px solid #6f766b55;
-        border-radius: 50%;
-        width: 115%;
-        height: 90%;
-        left: -8%;
-        top: 9%;
-        transform: rotate(-30deg)
-    }
-
-    .orbit-two {
-        width: 85%;
-        height: 120%;
-        top: -10%;
-        left: 10%;
-        transform: rotate(25deg);
-        border-color: #fff8
-    }
-
-    .hero-art-note {
-        position: absolute;
-        z-index: 1;
-        font: italic .76rem var(--serif);
-        color: #45534b
-    }
-
-    .note-one {
-        top: 13%;
-        left: 10%
-    }
-
-    .note-two {
-        bottom: 19%;
-        right: 9%
-    }
-
-    .hero-art-index {
-        position: absolute;
-        bottom: 1.3rem;
-        left: 1.4rem;
-        z-index: 1;
-        font: .6rem var(--mono);
-        letter-spacing: .1em;
-        color: #f8f3e8
+        max-width: none
     }
 
     .hero-foot {
-        position: absolute;
-        left: 5vw;
-        right: 5vw;
-        bottom: 2.1rem;
-        display: flex;
-        justify-content: space-between;
-        color: #8a8e85;
-        font: .58rem var(--mono);
-        letter-spacing: .12em
+        bottom: 1.5rem;
+        left: 6vw;
+        right: 6vw
+    }
+
+    .hero-foot span:nth-child(2) {
+        display: none
     }
 
     .section-wrap {
-        max-width: var(--content);
-        margin: auto;
-        padding: 7rem 5vw 8rem
-    }
-
-    .section-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: end;
-        margin-bottom: 3.3rem
-    }
-
-    .section-heading h2 {
-        font: 500 clamp(2.4rem, 4vw, 3.8rem) var(--serif);
-        letter-spacing: -.045em;
-        margin: .9rem 0 0
-    }
-
-    .section-aside {
-        font-size: .77rem;
-        line-height: 1.7;
-        color: #788078;
-        margin: 0 2% .4rem 0
+        padding: 5.5rem 6vw
     }
 
     .poem-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.45rem
-    }
-
-    .poem-card {
-        text-decoration: none;
-        min-width: 0
+        grid-template-columns: 1fr;
+        gap: 3.4rem
     }
 
     .card-art {
-        height: 265px;
-        position: relative;
-        overflow: hidden;
-        margin-bottom: 1.3rem;
-        transition: transform .35s ease
+        height: min(62vw, 340px)
     }
 
-    .poem-card:hover .card-art {
-        transform: translateY(-5px)
+    .section-heading {
+        align-items: start;
+        gap: 1rem;
+        flex-direction: column
     }
 
-    .card-meta {
-        display: flex;
-        justify-content: space-between;
-        color: #828880;
-        font: .57rem var(--mono);
-        letter-spacing: .1em
-    }
-
-    .poem-card h3 {
-        font: 500 1.65rem var(--serif);
-        letter-spacing: -.03em;
-        margin: .75rem 0 .45rem
+    .section-aside br {
+        display: none
     }
 
     .poem-card p {
-        color: #70776f;
-        font-size: .83rem;
-        line-height: 1.6;
-        min-height: 2.8em;
-        max-width: 310px;
-        margin: 0
-    }
-
-    .card-cta {
-        display: inline-flex;
-        gap: 1rem;
-        margin-top: 1.2rem;
-        padding-top: .8rem;
-        border-top: 1px solid var(--line);
-        width: 100%;
-        font: .68rem var(--mono)
-    }
-
-    .card-cta span {
-        color: var(--accent)
-    }
-
-    .title-ellipsis {
-        color: var(--accent)
-    }
-
-    .card-choice .card-art {
-        background: radial-gradient(ellipse at 42% 110%, #465550, #252e2d 68%)
-    }
-
-    .card-art-label {
-        position: absolute;
-        top: 23%;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 2;
-        border: 1px solid #ffffff20;
-        background: #394441;
-        color: #dfe3dd;
-        padding: .7rem 1rem;
-        border-radius: 7px;
-        font: .58rem var(--mono);
-        box-shadow: 0 8px 26px #1117
-    }
-
-    .card-choice-phone {
-        position: absolute;
-        top: 38%;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        gap: .35rem
-    }
-
-    .card-choice-phone i {
-        width: 3.2rem;
-        height: 3.2rem;
-        border: 1px solid #b2baa833;
-        border-radius: 50%;
-        display: block
-    }
-
-    .card-choice-phone i:nth-child(2) {
-        background: #bc694b;
-        border-color: #bc694b
-    }
-
-    .card-art-cursor {
-        position: absolute;
-        top: 52%;
-        left: 66%;
-        font-size: 1.8rem;
-        color: #e5e3d8;
-        transform: rotate(-20deg)
-    }
-
-    .card-malaga .card-art {
-        background: linear-gradient(180deg, #ead1b1, #e8b28d 56%, #af7865)
-    }
-
-    .malaga-window {
-        position: absolute;
-        width: 51%;
-        height: 76%;
-        left: 22%;
-        bottom: -2%;
-        border: 8px solid #f5e5d0;
-        border-bottom: 0;
-        border-radius: 90px 90px 0 0;
-        background: linear-gradient(#e9aa81 0 48%, #947f70 48%);
-        box-shadow: 14px 0 0 #f6e8d4
-    }
-
-    .malaga-window i {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        left: 50%;
-        background: #f8e6d0
-    }
-
-    .malaga-window i+i {
-        top: 56%;
-        left: 0;
-        right: 0;
-        width: auto;
-        height: 2px;
-        bottom: auto
-    }
-
-    .malaga-sun {
-        position: absolute;
-        width: 20%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: #f8dfa7;
-        left: 38%;
-        top: 27%;
-        box-shadow: 0 0 42px #f8dfa766
-    }
-
-    .malaga-curtain {
-        position: absolute;
-        right: 12%;
-        height: 90%;
-        width: 18%;
-        top: 0;
-        background: #f3dfc5;
-        clip-path: polygon(0 0, 100% 0, 75% 100%, 0 93%);
-        opacity: .85
-    }
-
-    .card-shape .card-art {
-        background: #dfd3bf
-    }
-
-    .shape-sun {
-        position: absolute;
-        width: 23%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: #c78960;
-        top: 15%;
-        right: 19%;
-        opacity: .85
-    }
-
-    .shape-arch {
-        position: absolute;
-        bottom: -4%;
-        width: 44%;
-        height: 80%;
-        border: 14px solid #a68b70;
-        border-bottom: 0;
-        border-radius: 50% 50% 0 0
-    }
-
-    .arch-back {
-        left: 16%;
-        height: 63%;
-        border-color: #bba58c
-    }
-
-    .arch-front {
-        left: 34%;
-        border-color: #98785e;
-        background: #dfd3bf
-    }
-
-    .shape-stone {
-        position: absolute;
-        width: 25%;
-        height: 12%;
-        background: #c7b49b;
-        transform: rotate(-10deg);
-        bottom: 15%;
-        left: 5%
-    }
-
-    .stone-two {
-        bottom: 9%;
-        left: 17%;
-        width: 20%;
-        transform: rotate(8deg);
-        background: #b49d81
+        min-height: 0
     }
 
     .about-band {
-        background: #e8e4da;
-        padding: 3.8rem max(5vw, calc((100vw - var(--content))/2));
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: 2rem;
-        align-items: center
-    }
-
-    .about-mark {
-        font: 500 3.2rem var(--serif);
-        color: var(--accent)
-    }
-
-    .about-band .eyebrow {
-        margin-bottom: .8rem
-    }
-
-    .about-copy {
-        font: 500 clamp(1.2rem, 2vw, 1.65rem)/1.45 var(--serif);
-        max-width: 610px;
-        margin: 0
+        grid-template-columns: auto 1fr;
+        padding: 3rem 6vw;
+        gap: 1rem
     }
 
     .about-band .text-link {
-        white-space: nowrap;
-        margin-top: 0
+        grid-column: 2
     }
 
     .site-footer {
-        height: 100px;
-        border: 0;
-        border-top: 1px solid var(--line);
-        font: .57rem var(--mono);
-        letter-spacing: .1em;
-        color: #858980
+        padding: 0 6vw
     }
 
-    .site-footer a {
-        text-decoration: none
-    }
-
-    /* Shared poem-reading layout */
-    .story-page {
-        --story-accent: #bc694b;
-        --story-paper: #f3f0e9;
-        background: var(--story-paper)
-    }
-
-    .story-progress {
-        height: 3px;
-        position: fixed;
-        z-index: 20;
-        left: 0;
-        right: 0;
-        top: 0
-    }
-
-    .story-progress span {
-        display: block;
-        width: 100%;
-        height: 100%;
-        background: var(--story-accent);
-        transform: scaleX(0);
-        transform-origin: left
-    }
-
-    .story-header {
-        height: 70px
-    }
-
-    .story-header .back-link {
-        text-decoration: none;
-        font: .66rem var(--mono);
-        letter-spacing: .06em;
-        color: #657069
-    }
-
-    .story-header .back-link span {
-        color: var(--story-accent);
-        margin-right: .45rem
-    }
-
-    .story-header .wordmark {
-        margin-left: auto
+    .site-footer>span {
+        display: none
     }
 
     .story-title-block {
-        max-width: var(--content);
-        margin: 0 auto;
-        padding: 5.7rem 5vw 3.2rem
-    }
-
-    .story-kicker {
-        font: .61rem var(--mono);
-        letter-spacing: .14em;
-        color: var(--story-accent)
-    }
-
-    .story-title-block h1 {
-        font: 500 clamp(3.2rem, 7vw, 6.6rem)/1.03 var(--serif);
-        letter-spacing: -.06em;
-        margin: 1.1rem 0 .9rem
-    }
-
-    .story-title-block h1 em {
-        color: var(--story-accent);
-        font-weight: 500
-    }
-
-    .story-subtitle {
-        color: #717970;
-        font-size: .95rem;
-        line-height: 1.7;
-        margin: 0;
-        max-width: 480px
+        padding: 4rem 6vw 2rem
     }
 
     .story-content {
-        max-width: var(--content);
-        padding: 0 5vw 6rem;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(310px, .88fr);
-        gap: clamp(3rem, 8vw, 8rem);
-        align-items: start
-    }
-
-    .poem-column {
-        padding-top: 2rem
-    }
-
-    .poem-chapter {
-        min-height: 68vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 3rem 0 6rem;
-        opacity: .38;
-        transition: opacity .7s ease
-    }
-
-    .poem-chapter.is-active {
-        opacity: 1
-    }
-
-    .chapter-label {
-        font: .6rem var(--mono);
-        letter-spacing: .14em;
-        color: var(--story-accent);
-        margin: 0 0 1.6rem
-    }
-
-    .poem-lines {
-        font: 500 clamp(1.35rem, 2.4vw, 2.05rem)/1.7 var(--serif);
-        letter-spacing: -.02em;
-        margin: 0
-    }
-
-    .poem-lines span {
-        display: block;
-        opacity: .25;
-        transform: translateY(12px);
-        transition: opacity .8s ease, transform .8s ease
-    }
-
-    .poem-chapter.is-active .poem-lines span {
-        opacity: 1;
-        transform: none
-    }
-
-    .poem-chapter.is-active .poem-lines span:nth-child(2) {
-        transition-delay: .09s
-    }
-
-    .poem-chapter.is-active .poem-lines span:nth-child(3) {
-        transition-delay: .17s
-    }
-
-    .poem-chapter.is-active .poem-lines span:nth-child(4) {
-        transition-delay: .25s
-    }
-
-    .poem-chapter.is-active .poem-lines span:nth-child(5) {
-        transition-delay: .33s
+        padding: 0 6vw 4rem;
+        grid-template-columns: 1fr;
+        gap: 0
     }
 
     .poem-visual {
         position: sticky;
-        top: 16vh;
-        height: min(62vh, 590px);
-        min-height: 390px;
-        margin-top: 4rem;
-        overflow: hidden;
-        isolation: isolate
+        top: 0;
+        height: 44vh;
+        min-height: 280px;
+        max-height: 400px;
+        margin: 0 -6vw;
+        grid-row: 1;
+        z-index: 0
     }
 
-    .visual-caption {
-        position: absolute;
-        bottom: 1.2rem;
-        left: 1.4rem;
-        z-index: 4;
-        font: .58rem var(--mono);
-        letter-spacing: .1em;
-        opacity: .72
+    .poem-column {
+        padding-top: 1rem;
+        position: relative;
+        z-index: 1
     }
 
-    .story-end {
-        padding: 4rem 5vw 5rem;
-        text-align: center;
-        border-top: 1px solid var(--line)
-    }
-
-    .story-end p {
-        font: italic 1.5rem var(--serif);
-        margin: 0 0 1.4rem
-    }
-
-    .story-end a {
-        font: .68rem var(--mono);
-        text-decoration: none;
-        color: var(--story-accent)
-    }
-
-    .story-footer {
-        height: 78px;
-        border-top: 1px solid var(--line)
-    }
-
-    .story--choice {
-        --story-accent: #bc694b;
-        --story-paper: #ecebe4;
-        background: #ecebe4
-    }
-
-    .story--choice .story-visual {
-        background: #26312f;
-        color: #f1eee5
-    }
-
-    .phone-glow {
-        position: absolute;
-        width: 65%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: #bc694b22;
-        filter: blur(20px);
-        top: 13%;
-        left: 16%;
-        transition: opacity .7s
-    }
-
-    .phone-frame {
-        position: absolute;
-        width: 53%;
-        height: 68%;
-        left: 24%;
-        top: 14%;
-        border: 1px solid #d5d9cf38;
-        border-radius: 30px;
-        background: linear-gradient(150deg, #333f3b, #212a28);
-        box-shadow: 0 20px 70px #080c0b70;
-        transition: transform .8s, opacity .8s
-    }
-
-    .phone-speaker {
-        position: absolute;
-        left: 42%;
-        right: 42%;
-        height: 4px;
-        top: 12px;
-        border-radius: 4px;
-        background: #aeb8ac55
-    }
-
-    .phone-screen {
-        position: absolute;
-        inset: 12% 9%;
-        display: flex;
-        flex-direction: column;
-        gap: 11px;
+    .poem-chapter {
+        min-height: 65vh;
+        padding: 4rem 0;
         justify-content: center
     }
 
-    .phone-notice {
-        display: flex;
-        gap: 9px;
-        align-items: center;
-        padding: 10px 8px;
-        background: #ffffff0b;
-        border-radius: 8px;
-        opacity: .22;
-        transform: translateX(10px);
-        transition: .65s
+    .poem-lines {
+        font-size: clamp(1.45rem, 6vw, 2rem)
     }
 
-    .phone-notice i {
-        width: 19px;
-        height: 19px;
-        border-radius: 6px;
-        background: #bc694b;
-        flex: none
+    .story-visual .visual-caption {
+        bottom: .8rem;
+        left: 1rem
     }
 
-    .phone-notice:nth-child(2) i {
-        background: #93a6a0
-    }
-
-    .phone-notice:nth-child(3) i {
-        background: #d2a263
-    }
-
-    .phone-notice span {
-        font: .48rem var(--mono);
-        color: #d6d9d1
-    }
-
-    .story-visual[data-scene="1"] .phone-notice:nth-child(1),
-    .story-visual[data-scene="2"] .phone-notice:nth-child(-n+2),
-    .story-visual[data-scene="3"] .phone-notice,
-    .story-visual[data-scene="4"] .phone-notice {
-        opacity: 1;
-        transform: none
-    }
-
-    .story-visual[data-scene="3"] .phone-frame,
-    .story-visual[data-scene="4"] .phone-frame {
-        transform: rotate(-5deg) translateY(5%)
-    }
-
-    .story-visual[data-scene="4"] .phone-frame {
-        opacity: .35
-    }
-
-    .story-visual[data-scene="4"] .phone-glow {
-        opacity: .05
-    }
-
-    .phone-off {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        font: italic 3rem var(--serif);
-        color: #d7b8a5;
-        opacity: 0;
-        transition: opacity .8s
-    }
-
-    .story-visual[data-scene="4"] .phone-off {
-        opacity: 1
-    }
-
-    .story--malaga {
-        --story-accent: #a7664c;
-        --story-paper: #f5eee4;
-        background: #f5eee4
-    }
-
-    .story--malaga .story-visual {
-        background: linear-gradient(180deg, #edc9a7, #eab48d 48%, #c68b72);
-        color: #fff6e8
-    }
-
-    .morning-glow {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(105deg, transparent 25%, #fff5cd38 55%, transparent 76%);
-        transform: translateX(-45%);
-        transition: transform 1.4s ease
-    }
-
-    .story--malaga .story-visual[data-scene="2"] .morning-glow,
-    .story--malaga .story-visual[data-scene="3"] .morning-glow {
-        transform: translateX(25%)
+    .phone-frame {
+        height: 73%;
+        top: 10%;
+        width: 45%;
+        left: 27.5%
     }
 
     .morning-window {
-        position: absolute;
-        left: 18%;
-        top: 12%;
-        width: 61%;
-        height: 81%;
-        border: 10px solid #f6e9d8;
-        border-bottom: 0;
-        border-radius: 48% 48% 0 0;
-        background: linear-gradient(#e7a783 0 48%, #a38c7a 48%);
-        box-shadow: 18px 0 #f6e9d8, 0 22px 65px #70534230
+        left: 24%;
+        width: 51%
     }
 
-    .morning-window::before,
-    .morning-window::after {
-        content: '';
-        position: absolute;
-        background: #f6e9d8
+    .story-footer {
+        padding: 0 6vw
+    }
+}
+
+/* New poem cards */
+.card-thoughts .card-art {
+    background: linear-gradient(145deg, #c7c1b6, #e2dbce 57%, #b4aea2)
+}
+
+.thoughts-blueprint {
+    position: absolute;
+    inset: 12%;
+    border: 1px solid #53605955;
+    background: repeating-linear-gradient(0deg, transparent 0 25px, #53605917 26px), repeating-linear-gradient(90deg, transparent 0 25px, #53605917 26px);
+    transform: rotate(-7deg)
+}
+
+.thoughts-orbit {
+    position: absolute;
+    width: 55%;
+    height: 90%;
+    left: 21%;
+    top: 6%;
+    border: 1px solid #906c54aa;
+    border-radius: 50%;
+    transform: rotate(31deg)
+}
+
+.thoughts-figure {
+    position: absolute;
+    width: 18%;
+    height: 45%;
+    left: 41%;
+    bottom: 0;
+    background: linear-gradient(90deg, #776b5e, #a8947e);
+    clip-path: polygon(35% 0, 65% 0, 75% 15%, 65% 20%, 82% 35%, 100% 100%, 0 100%, 18% 35%, 35% 20%, 25% 15%)
+}
+
+.thoughts-label {
+    position: absolute;
+    right: 9%;
+    top: 17%;
+    font: .52rem var(--mono);
+    letter-spacing: .1em;
+    color: #58645c;
+    background: #e8e2d7cc;
+    padding: .5rem
+}
+
+.card-river .card-art {
+    background: linear-gradient(180deg, #c9d3d0 0%, #dce0d4 43%, #8d9b8c 100%)
+}
+
+.river-mountain {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 57%;
+    background: linear-gradient(140deg, #80918b, #c6cfc3);
+    clip-path: polygon(0 76%, 19% 46%, 31% 61%, 52% 12%, 69% 55%, 83% 31%, 100% 70%, 100% 100%, 0 100%)
+}
+
+.river-flow {
+    position: absolute;
+    top: 39%;
+    left: 43%;
+    width: 18%;
+    height: 68%;
+    background: #738f91;
+    clip-path: polygon(40% 0, 66% 0, 57% 19%, 83% 38%, 62% 55%, 84% 73%, 62% 100%, 23% 100%, 46% 75%, 22% 55%, 45% 37%, 26% 20%);
+    opacity: .9
+}
+
+.flow-two {
+    left: 28%;
+    top: 51%;
+    width: 44%;
+    height: 57%;
+    background: #90a9a3;
+    transform: rotate(9deg)
+}
+
+.flow-three {
+    left: 17%;
+    top: 64%;
+    width: 67%;
+    height: 50%;
+    background: #a6b8ad;
+    transform: rotate(-4deg)
+}
+
+.river-shore {
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    bottom: -12%;
+    height: 40%;
+    background: #87917d;
+    clip-path: polygon(0 0, 25% 35%, 51% 47%, 72% 25%, 100% 0, 100% 100%, 0 100%)
+}
+
+/* River poem: the water gathers, cuts through, then opens wide. */
+.story--river {
+    --story-accent: #557b80;
+    --story-paper: #edf1ed;
+    background: #edf1ed
+}
+
+.story--river .story-visual {
+    background: linear-gradient(180deg, #cad8d5, #e5e3d3 56%, #9ba990)
+}
+
+.river-sky {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #b9cccd, #e8e4d4 70%)
+}
+
+.river-range {
+    position: absolute;
+    inset: 12% 0 25%;
+    background: linear-gradient(140deg, #778c87, #abb7a9);
+    clip-path: polygon(0 73%, 17% 48%, 30% 63%, 51% 11%, 68% 58%, 82% 34%, 100% 70%, 100% 100%, 0 100%)
+}
+
+.river-path {
+    position: absolute;
+    left: 42%;
+    top: 28%;
+    width: 22%;
+    height: 82%;
+    background: linear-gradient(180deg, #829f9f, #6f9290 60%, #93aaa0);
+    clip-path: polygon(42% 0, 62% 0, 56% 15%, 78% 29%, 58% 43%, 78% 58%, 57% 72%, 72% 100%, 18% 100%, 42% 74%, 23% 58%, 43% 43%, 22% 28%, 40% 14%);
+    transition: width 1.2s, left 1.2s, clip-path 1.2s
+}
+
+.river-bank {
+    position: absolute;
+    bottom: -4%;
+    left: -5%;
+    width: 110%;
+    height: 38%;
+    background: #88947e;
+    clip-path: polygon(0 10%, 23% 27%, 43% 42%, 66% 30%, 100% 4%, 100% 100%, 0 100%);
+    transition: height 1s
+}
+
+.story-visual[data-scene="1"] .river-path {
+    width: 31%;
+    left: 36%
+}
+
+.story-visual[data-scene="2"] .river-path {
+    width: 47%;
+    left: 28%;
+    clip-path: polygon(37% 0, 62% 0, 55% 22%, 71% 38%, 53% 55%, 72% 75%, 60% 100%, 13% 100%, 30% 77%, 18% 56%, 40% 39%, 24% 19%)
+}
+
+.story-visual[data-scene="3"] .river-path {
+    width: 80%;
+    left: 10%;
+    height: 66%;
+    top: 40%;
+    clip-path: polygon(0 20%, 25% 34%, 50% 28%, 75% 41%, 100% 27%, 100% 75%, 75% 62%, 50% 70%, 25% 57%, 0 72%)
+}
+
+.story-visual[data-scene="3"] .river-bank {
+    height: 25%
+}
+
+/* Thoughts poem: self and ideal self drawn on the same unfinished plan. */
+.story--thoughts {
+    --story-accent: #886c56;
+    --story-paper: #eeece5;
+    background: #eeece5
+}
+
+.story--thoughts .story-visual {
+    background: linear-gradient(145deg, #cbc5b9, #e5ded2 58%, #b8b2a7)
+}
+
+.thoughts-grid-art {
+    position: absolute;
+    inset: 8%;
+    border: 1px solid #59665f55;
+    background: repeating-linear-gradient(0deg, transparent 0 30px, #59665f16 31px), repeating-linear-gradient(90deg, transparent 0 30px, #59665f16 31px)
+}
+
+.thoughts-ring {
+    position: absolute;
+    left: 18%;
+    top: 11%;
+    width: 64%;
+    height: 78%;
+    border: 1px solid #99795fbb;
+    border-radius: 50%;
+    transform: rotate(29deg)
+}
+
+.thoughts-form {
+    position: absolute;
+    left: 37%;
+    bottom: 0;
+    width: 27%;
+    height: 62%;
+    background: linear-gradient(90deg, #766d62, #b09b83);
+    clip-path: polygon(35% 0, 65% 0, 72% 13%, 62% 20%, 83% 37%, 100% 100%, 0 100%, 17% 37%, 38% 20%, 28% 13%);
+    transform: scale(.75);
+    transform-origin: bottom;
+    transition: transform 1s, opacity 1s
+}
+
+.thoughts-shadow {
+    position: absolute;
+    right: 8%;
+    top: 14%;
+    width: 29%;
+    height: 62%;
+    background: #eff0e9aa;
+    clip-path: polygon(50% 0, 100% 20%, 71% 100%, 0 100%);
+    opacity: .1;
+    transition: opacity 1s
+}
+
+.story-visual[data-scene="2"] .thoughts-form,
+.story-visual[data-scene="3"] .thoughts-form {
+    transform: scale(1)
+}
+
+.story-visual[data-scene="3"] .thoughts-shadow {
+    opacity: .8
+}
+
+@media(max-width:420px) {
+    .site-header {
+        height: 66px;
+        padding: 0 5vw
     }
 
-    .morning-window::before {
-        width: 5px;
-        left: 50%;
-        top: 0;
-        bottom: 0
+    .site-nav {
+        gap: 1rem;
+        font-size: .7rem
     }
 
-    .morning-window::after {
-        height: 5px;
-        left: 0;
-        right: 0;
-        top: 51%
+    .hero-foot {
+        font-size: .48rem
     }
 
-    .morning-sun {
-        position: absolute;
-        width: 22%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: #ffe5a8;
-        top: 28%;
-        left: 39%;
-        box-shadow: 0 0 60px #fff0c966;
-        transition: transform 1s
+    .story-header .back-link {
+        font-size: .56rem
     }
 
-    .story-visual[data-scene="3"] .morning-sun {
-        transform: translateY(14px)
+    .story-title-block h1 {
+        font-size: 3.4rem
     }
 
-    .morning-shadow {
-        position: absolute;
-        right: -5%;
-        bottom: -12%;
-        width: 72%;
-        height: 43%;
-        background: #85756655;
-        clip-path: polygon(30% 0, 100% 25%, 100% 100%, 0 100%)
+    .poem-visual {
+        height: 38vh;
+        min-height: 250px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important
     }
 
-    .breath-mark {
-        position: absolute;
-        right: 11%;
-        top: 14%;
-        width: 52px;
-        height: 52px;
-        border: 1px solid #fff9;
-        border-radius: 50%;
-        transition: transform 1s, opacity 1s;
-        opacity: .3
-    }
-
-    .story-visual[data-scene="3"] .breath-mark {
-        transform: scale(1.6);
-        opacity: .8
-    }
-
-    .story--shape {
-        --story-accent: #876448;
-        --story-paper: #eee8dd;
-        background: #eee8dd
-    }
-
-    .story--shape .story-visual {
-        background: linear-gradient(180deg, #d9d0c0, #cbbba4 68%, #b5a28a)
-    }
-
-    .shape-light {
-        position: absolute;
-        width: 42%;
-        height: 80%;
-        top: 6%;
-        right: 9%;
-        background: linear-gradient(140deg, #fff1ce99, #fff1ce00);
-        clip-path: polygon(15% 0, 100% 0, 83% 100%, 0 100%);
-        opacity: 0;
-        transition: opacity 1s
-    }
-
-    .shape-arch-art {
-        position: absolute;
-        bottom: -1%;
-        left: 22%;
-        width: 58%;
-        height: 73%;
-        border: 21px solid #94775b;
-        border-bottom: 0;
-        border-radius: 50% 50% 0 0;
-        box-shadow: inset 13px 10px #d9c6a755, 15px 0 #775e49;
-        transform: scaleY(.75);
-        transform-origin: bottom;
-        transition: transform 1s
-    }
-
-    .shape-arch-art::before {
-        content: '';
-        position: absolute;
-        inset: 12% 16% 0;
-        border: 12px solid #b59c7d;
-        border-bottom: 0;
-        border-radius: 50% 50% 0 0;
-        background: #d6c6ae
-    }
-
-    .masonry {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 47%;
-        display: flex;
-        align-items: end;
-        justify-content: center;
-        gap: 4px;
-        opacity: .5;
-        transition: opacity .8s
-    }
-
-    .masonry i {
-        display: block;
-        width: 13%;
-        height: 25%;
-        background: #a68e72;
-        border: 1px solid #c2ad92;
-        transform: translateY(30px);
-        transition: transform .8s
-    }
-
-    .masonry i:nth-child(2) {
-        height: 43%
-    }
-
-    .masonry i:nth-child(3) {
-        height: 30%
-    }
-
-    .masonry i:nth-child(4) {
-        height: 53%
-    }
-
-    .masonry i:nth-child(5) {
-        height: 34%
-    }
-
-    .story-visual[data-scene="1"] .masonry,
-    .story-visual[data-scene="2"] .masonry,
-    .story-visual[data-scene="3"] .masonry {
-        opacity: 1
-    }
-
-    .story-visual[data-scene="1"] .masonry i,
-    .story-visual[data-scene="2"] .masonry i,
-    .story-visual[data-scene="3"] .masonry i {
+    .poem-chapter,
+    .poem-lines span {
+        opacity: 1;
         transform: none
     }
-
-    .story-visual[data-scene="2"] .shape-arch-art,
-    .story-visual[data-scene="3"] .shape-arch-art {
-        transform: scaleY(1)
-    }
-
-    .story-visual[data-scene="3"] .shape-light {
-        opacity: 1;
-        background: linear-gradient(140deg, #fff9dfdd, #fff0c911)
-    }
-
-    @media(max-width:800px) {
-        .home-hero {
-            height: auto;
-            min-height: 0;
-            padding: 7rem 6vw 6rem;
-            grid-template-columns: 1fr;
-            gap: 2.4rem
-        }
-
-        .hero-copy {
-            padding: 0
-        }
-
-        .hero-copy h1 {
-            font-size: clamp(4rem, 15vw, 6.6rem)
-        }
-
-        .hero-art {
-            height: 55vw;
-            min-height: 260px;
-            width: 100%;
-            max-width: none
-        }
-
-        .hero-foot {
-            bottom: 1.5rem;
-            left: 6vw;
-            right: 6vw
-        }
-
-        .hero-foot span:nth-child(2) {
-            display: none
-        }
-
-        .section-wrap {
-            padding: 5.5rem 6vw
-        }
-
-        .poem-grid {
-            grid-template-columns: 1fr;
-            gap: 3.4rem
-        }
-
-        .card-art {
-            height: min(62vw, 340px)
-        }
-
-        .section-heading {
-            align-items: start;
-            gap: 1rem;
-            flex-direction: column
-        }
-
-        .section-aside br {
-            display: none
-        }
-
-        .poem-card p {
-            min-height: 0
-        }
-
-        .about-band {
-            grid-template-columns: auto 1fr;
-            padding: 3rem 6vw;
-            gap: 1rem
-        }
-
-        .about-band .text-link {
-            grid-column: 2
-        }
-
-        .site-footer {
-            padding: 0 6vw
-        }
-
-        .site-footer>span {
-            display: none
-        }
-
-        .story-title-block {
-            padding: 4rem 6vw 2rem
-        }
-
-        .story-content {
-            padding: 0 6vw 4rem;
-            grid-template-columns: 1fr;
-            gap: 0
-        }
-
-        .poem-visual {
-            position: sticky;
-            top: 0;
-            height: 44vh;
-            min-height: 280px;
-            max-height: 400px;
-            margin: 0 -6vw;
-            grid-row: 1;
-            z-index: 0
-        }
-
-        .poem-column {
-            padding-top: 1rem;
-            position: relative;
-            z-index: 1
-        }
-
-        .poem-chapter {
-            min-height: 65vh;
-            padding: 4rem 0;
-            justify-content: center
-        }
-
-        .poem-lines {
-            font-size: clamp(1.45rem, 6vw, 2rem)
-        }
-
-        .story-visual .visual-caption {
-            bottom: .8rem;
-            left: 1rem
-        }
-
-        .phone-frame {
-            height: 73%;
-            top: 10%;
-            width: 45%;
-            left: 27.5%
-        }
-
-        .morning-window {
-            left: 24%;
-            width: 51%
-        }
-
-        .story-footer {
-            padding: 0 6vw
-        }
-    }
-
-    @media(max-width:420px) {
-        .site-header {
-            height: 66px;
-            padding: 0 5vw
-        }
-
-        .site-nav {
-            gap: 1rem;
-            font-size: .7rem
-        }
-
-        .hero-foot {
-            font-size: .48rem
-        }
-
-        .story-header .back-link {
-            font-size: .56rem
-        }
-
-        .story-title-block h1 {
-            font-size: 3.4rem
-        }
-
-        .poem-visual {
-            height: 38vh;
-            min-height: 250px
-        }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-
-        *,
-        *::before,
-        *::after {
-            scroll-behavior: auto !important;
-            transition-duration: .01ms !important;
-            animation-duration: .01ms !important;
-            animation-iteration-count: 1 !important
-        }
-
-        .poem-chapter,
-        .poem-lines span {
-            opacity: 1;
-            transform: none
-        }
-    }
+}
