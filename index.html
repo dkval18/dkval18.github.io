@@ -2,135 +2,96 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scrolly Pyramid + Poem</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background: #f2e8c9;
-            font-family: Georgia, serif;
-            overflow-x: hidden;
-        }
-
-        /* PYRAMID + SUN */
-        #pyramid-container {
-            position: relative;
-            width: 100%;
-            height: 300vh;
-            z-index: 1;
-        }
-
-        .sun {
-            position: sticky;
-            top: 12vh;
-            width: 220px;
-            height: 220px;
-            background: radial-gradient(circle, #ffe9a3, #f4c542);
-            border-radius: 50%;
-            opacity: 0.7;
-            margin: 0 auto;
-            z-index: 0;
-        }
-
-        .pyramid {
-            position: sticky;
-            bottom: -80vh;
-            width: 160vw;
-            height: 160vw;
-            background: linear-gradient(to top right, #cfa669, #e8d4a2);
-            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-            margin: 0 auto;
-            box-shadow: -25px 25px 50px rgba(0, 0, 0, 0.35) inset;
-            z-index: 2;
-        }
-
-        /* FIXED POEM BOX */
-        #poem-box {
-            position: fixed;
-            top: 6vh;
-            left: 5vw;
-            width: 40vw;
-            z-index: 50;
-            display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
-            pointer-events: none;
-        }
-
-        .poem-line {
-            font-size: 0.8rem;
-            /* slightly smaller */
-            color: #3a2e15;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
-        }
-
-        .poem-line.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* TITLE */
-        #title {
-            position: fixed;
-            top: 1vh;
-            left: 5vw;
-            font-size: 1.5rem;
-            /* slightly smaller */
-            color: #3a2e15;
-            text-shadow: 0 3px 10px rgba(255, 255, 255, 0.9);
-            z-index: 60;
-            pointer-events: none;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f0e9">
+    <meta name="description" content="A small collection of poems, read slowly and shaped by the scroll.">
+    <title>Fieldnotes — poems by Douglas Valentine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
-<body>
-
-    <div id="title">The Great Pyramid</div>
-    <div id="poem-box"></div>
-    <div id="pyramid-container">
-        <div class="sun"></div>
-        <div class="pyramid"></div>
-    </div>
-
-    <script>
-        const stanzas = [
-            "Love was great when we were kids<br>It was like uncovering a small pyramid<br>A quick selfie as we strike a pose<br>Then I ask, I wonder how deep it goes",
-            "Then together we start digging<br>I think to myself, this is only the beginning<br>Each new handful reveals something more<br>Neither one of us look to the door",
-            "The pyramid once small, is getting bigger<br>You take a short break then come back a better digger<br>The excitement builds of what this could be<br>Then I leave to fulfill my sacred duty",
-            "The pyramid still stands when we reunite<br>The digging resumes late into the night<br>More to see and more to discover<br>Once the structure comes into view I knew that I love her",
-            "As we dig, you step on my toes<br>Ow! That’s not how this goes<br>I look to see a big grin on your face<br>I’m going to stay here for as long as it takes",
-            "Digging down reveals a solid base<br>Head on we overcome challenges we face<br>Holding hands, we do it together<br>Together like two birds of a feather",
-            "One day I marvel on what we’ve uncovered<br>Do you think there is space for another?<br>We add one then two finally three and four<br>Never had I thought I could love this much before",
-            "With a bigger structure comes more responsibilities<br>Come to think of it, we are just plain busy<br>If you thought we had stayed up late digging once before<br>We get even less sleep on this bumpy tour",
-            "Sometimes this feels more than we can handle<br>But day after day we keep digging down so<br>Our shining structure stays strong<br>Even while we have needy tag-alongs",
-            "Love moves on, one inch a time<br>There must be more steps to climb<br>In the end we will uncover all that was hid<br>Our love as a pyramid"
-        ];
-
-        const poemBox = document.getElementById('poem-box');
-        const lines = [];
-
-        stanzas.forEach(text => {
-            const line = document.createElement('div');
-            line.className = 'poem-line';
-            line.innerHTML = text;
-            poemBox.appendChild(line);
-            lines.push(line);
-        });
-
-        window.addEventListener('scroll', () => {
-            const scrollFraction = window.scrollY / (document.body.scrollHeight - window.innerHeight);
-            const linesToShow = Math.floor(scrollFraction * lines.length);
-            lines.forEach((line, idx) => {
-                if (idx <= linesToShow) line.classList.add('visible');
-            });
-        });
-    </script>
-
+<body class="home-page">
+    <a class="skip-link" href="#collection">Skip to the poems</a>
+    <header class="site-header">
+        <a class="wordmark" href="index.html" aria-label="Fieldnotes home"><span
+                class="wordmark-mark">F.</span><span>FIELDNOTES</span></a>
+        <nav class="site-nav" aria-label="Main navigation"><a href="#collection">The collection <span>03</span></a><a
+                href="#about">About</a></nav>
+    </header>
+    <main>
+        <section class="home-hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-line"></span> POEMS BY DOUGLAS VALENTINE · VOL. 01</p>
+                <h1 id="hero-title">Small lives,<br><em>held in lines.</em></h1>
+                <p class="hero-deck">A quiet collection about the things that shape us: the choices we make, the people
+                    we love, and the work of becoming.</p>
+                <a class="text-link" href="#collection">Enter the collection <span aria-hidden="true">↘</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="hero-art-orbit orbit-one"></div>
+                <div class="hero-art-orbit orbit-two"></div>
+                <div class="hero-art-sun"></div>
+                <div class="hero-art-horizon"></div><span class="hero-art-note note-one">a place to begin</span><span
+                    class="hero-art-note note-two">take your time</span><span class="hero-art-index">01 — 03</span>
+            </div>
+            <div class="hero-foot"><span>THREE POEMS</span><span>BEST READ SLOWLY</span><span>SCROLL TO WANDER ↓</span>
+            </div>
+        </section>
+        <section class="collection section-wrap" id="collection" aria-labelledby="collection-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">A SMALL GALLERY</p>
+                    <h2 id="collection-title">Choose a way in.</h2>
+                </div>
+                <p class="section-aside">Each poem has its own landscape.<br>Follow the scroll; stay for a while.</p>
+            </div>
+            <div class="poem-grid">
+                <a class="poem-card card-choice" href="poems/choice_pending.html">
+                    <div class="card-art" aria-hidden="true"><span class="card-art-label">1 new thought</span><span
+                            class="card-choice-phone"><i></i><i></i><i></i></span><span class="card-art-cursor">↗</span>
+                    </div>
+                    <div class="card-meta"><span>01 · ATTENTION</span><span>2 MIN READ</span></div>
+                    <h3>Choice pending<span class="title-ellipsis">…</span></h3>
+                    <p>A mind in the middle of a thousand little interruptions.</p><span class="card-cta">Read the poem
+                        <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="poem-card card-malaga" href="poems/mornings_in_malaga.html">
+                    <div class="card-art" aria-hidden="true"><span class="malaga-window"><i></i><i></i></span><span
+                            class="malaga-sun"></span><span class="malaga-curtain"></span></div>
+                    <div class="card-meta"><span>02 · TENDERNESS</span><span>1 MIN READ</span></div>
+                    <h3>Mornings in Málaga</h3>
+                    <p>A warm room, a familiar presence, and the space to breathe.</p><span class="card-cta">Read the
+                        poem <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="poem-card card-shape" href="poems/while_i_take_shape.html">
+                    <div class="card-art" aria-hidden="true"><span class="shape-sun"></span><span
+                            class="shape-arch arch-back"></span><span class="shape-arch arch-front"></span><span
+                            class="shape-stone stone-one"></span><span class="shape-stone stone-two"></span></div>
+                    <div class="card-meta"><span>03 · BECOMING</span><span>2 MIN READ</span></div>
+                    <h3>While I Take Shape</h3>
+                    <p>Stone by stone, a life takes form—and lets the light through.</p><span class="card-cta">Read the
+                        poem <span aria-hidden="true">↗</span></span>
+                </a>
+            </div>
+        </section>
+        <section class="about-band" id="about">
+            <div class="about-mark" aria-hidden="true">F.</div>
+            <div>
+                <p class="eyebrow">A NOTE FROM THE AUTHOR</p>
+                <p class="about-copy">Poems are small places to pause. This collection is an invitation to notice what
+                    is already here.</p>
+            </div><a class="text-link" href="#collection">Find a poem <span aria-hidden="true">↗</span></a>
+        </section>
+    </main>
+    <footer class="site-footer"><a class="wordmark" href="index.html"><span
+                class="wordmark-mark">F.</span><span>FIELDNOTES</span></a><span>WORDS BY DOUGLAS VALENTINE</span><a
+            href="#hero-title">BACK TO TOP ↑</a></footer>
 </body>
 
 </html>
